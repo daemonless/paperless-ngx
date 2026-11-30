@@ -1,11 +1,11 @@
 {
-  "generated": "2026-11-25T14:08:13Z",
+  "generated": "2026-11-30T09:15:23Z",
   "image": "paperless-ngx",
   "tags": {
     "latest": {
       "app_version": "3.5.1",
       "arch": "amd64",
-      "generated": "2026-11-25T14:04:32Z",
+      "generated": "2026-11-30T09:12:08Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -266,7 +266,7 @@
               "APACHE20"
             ],
             "name": "ImageMagick7-nox11",
-            "version": "7.1.2.34"
+            "version": "7.1.2.34_1"
           },
           {
             "licenses": [
@@ -280,14 +280,14 @@
               "APACHE20"
             ],
             "name": "abseil",
-            "version": "20250127.1_2"
+            "version": "20250127.1_3"
           },
           {
             "licenses": [
               "BSD2CLAUSE"
             ],
             "name": "aom",
-            "version": "3.15.3"
+            "version": "3.15.3_1"
           },
           {
             "licenses": [
@@ -330,7 +330,7 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.132"
+            "version": "3.134"
           },
           {
             "licenses": [
@@ -360,7 +360,7 @@
               "BSD2CLAUSE"
             ],
             "name": "dav1d",
-            "version": "1.5.4"
+            "version": "1.5.5"
           },
           {
             "licenses": [
@@ -378,6 +378,13 @@
           },
           {
             "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "dsu",
+            "version": "0.1.1"
+          },
+          {
+            "licenses": [
               "MIT"
             ],
             "name": "expat",
@@ -389,7 +396,7 @@
               "GPLv3+"
             ],
             "name": "ffmpeg",
-            "version": "9.0.2,1"
+            "version": "9.0.2_1,1"
           },
           {
             "licenses": [
@@ -442,7 +449,7 @@
               "MIT"
             ],
             "name": "gdal",
-            "version": "3.13.3"
+            "version": "3.13.3_1"
           },
           {
             "licenses": [
@@ -536,7 +543,7 @@
               "LGPL21+"
             ],
             "name": "gpgme",
-            "version": "2.1.2"
+            "version": "2.3.1"
           },
           {
             "licenses": [
@@ -1020,7 +1027,7 @@
               "LGPL3+"
             ],
             "name": "libheif",
-            "version": "1.23.6"
+            "version": "1.23.7"
           },
           {
             "licenses": [
@@ -1056,7 +1063,7 @@
               "BSD3CLAUSE"
             ],
             "name": "libjxl",
-            "version": "0.12.0_1"
+            "version": "0.13.0"
           },
           {
             "licenses": [
@@ -1463,14 +1470,14 @@
               "MPL20"
             ],
             "name": "nspr",
-            "version": "4.39"
+            "version": "4.41"
           },
           {
             "licenses": [
               "MPL20"
             ],
             "name": "nss",
-            "version": "3.133"
+            "version": "3.134"
           },
           {
             "licenses": [
@@ -1672,6 +1679,13 @@
           },
           {
             "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "pkg-slim",
+            "version": "0.1.2"
+          },
+          {
+            "licenses": [
               "ISCL"
             ],
             "name": "pkgconf",
@@ -1733,7 +1747,7 @@
               "PostgreSQL"
             ],
             "name": "postgresql18-client",
-            "version": "18.6"
+            "version": "18.7"
           },
           {
             "licenses": [
@@ -1747,7 +1761,7 @@
               "BSD3CLAUSE"
             ],
             "name": "protobuf",
-            "version": "29.6,1"
+            "version": "29.6_1,1"
           },
           {
             "licenses": [
@@ -3838,11 +3852,6 @@
             "version": "0.4.0"
           },
           {
-            "name": "example",
-            "purl": "",
-            "version": "21.12"
-          },
-          {
             "name": "execnet",
             "purl": "",
             "version": "2.1.2"
@@ -4280,7 +4289,7 @@
           {
             "name": "pikepdf",
             "purl": "",
-            "version": "10.18.2"
+            "version": "10.18.3"
           },
           {
             "name": "pillow",
@@ -4945,15 +4954,15 @@
       "source": "upstream",
       "summary": {
         "dotnet": 0,
-        "freebsd": 480,
+        "freebsd": 482,
         "go": 0,
         "java": 0,
         "node": 1,
         "php": 0,
-        "python": 289,
+        "python": 288,
         "ruby": 0,
         "rust": 10,
-        "total": 780
+        "total": 781
       }
     }
   }
