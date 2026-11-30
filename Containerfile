@@ -137,6 +137,7 @@ CMD_EOF
 FROM ghcr.io/daemonless/base-rcd:${BASE_VERSION}
 
 RUN <<CMD_EOF
+pkg-slim enable
 pkg update && pkg install -y uv git zip yq \
   py312-pip \
   py312-numpy \
@@ -206,11 +207,6 @@ pkg update && pkg install -y uv git zip yq \
   pngquant
 pkg clean -ay
 rm -rf /var/cache/pkg/* /var/db/pkg/repos/*
-find /usr/local -name '*.a' -delete
-rm -rf /usr/local/share/doc /usr/local/share/man /usr/local/include /usr/local/llvm19/include /usr/local/llvm19/bin
-rm -rf /usr/local/libexec/gcc14 /usr/local/bin/*-portbld-freebsd* /usr/local/*-portbld-freebsd*
-rm -f /usr/local/bin/gcc* /usr/local/bin/g++* /usr/local/bin/gfortran* /usr/local/bin/cpp* /usr/local/bin/c++*
-rm -f /usr/local/lib/libopcodes* /usr/local/lib/libbfd*
 CMD_EOF
 
 # Copy artifacts from build stage
