@@ -38,9 +38,6 @@ x-daemonless:
       PGID: "Group ID for the application process"
       TZ: "Timezone for the container"
       CONFIG_LOCATION: "Path to store configuration, database and (by default) documents"
-      DOCUMENTS_LOCATION:
-        desc: "Optional separate document store (originals, archive, thumbnails), e.g. its own ZFS filesystem"
-        optional: true
       REDIS_DATA_LOCATION: "Path to store the redis data"
       REDIS_HOSTNAME:
         desc: "Where paperless finds redis (fjord sets this; localhost on host networking)"
@@ -56,7 +53,6 @@ x-daemonless:
         level: primary
     volumes:
       /config: "Configuration directory"
-      /config/media/documents: "Optional - the actual document store (originals, archive and thumbnails)"
     ports:
       8000: "Web UI"
       5555: "Flower monitoring UI available at '/flower', optional"
@@ -88,7 +84,7 @@ x-daemonless:
 
     ## Documents directory
     If you want to keep your documents in a separate ZFS filesystem, you can mount it at `/config/media/documents`.
-    This directoru should contain these 3 directories:
+    This directory should contain these 3 directories:
     ```
     - archive
     - originals
