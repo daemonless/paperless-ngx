@@ -18,19 +18,42 @@ A community-supported open-source document management system that transforms you
 | **Source** | [https://github.com/paperless-ngx/paperless-ngx](https://github.com/paperless-ngx/paperless-ngx) |
 | **Website** | [https://paperless-ngx.org/](https://paperless-ngx.org/) |
 
-## Version Tags
-| Tag | Description | Best For |
-| :--- | :--- | :--- |
-| `latest` | Built from latest upstream release and quarterly FreeBSD packages. | Most users — recommended. |
+## Upgrade to v3
+### Pre-Requisites
+Upgrading to Paperless-ngx v3 can only be performed from version 2.20.15. If you are running an older version, please upgrade to v2.20.15 before proceeding with the v3 upgrade.
+### Breaking Changes
+Paperless-ngx v3 introduced some changes to the configuration.
+Read the official [v3 Migration Guide](https://docs.paperless-ngx.com/migration-v3/) to make sure you adapt your configuration so that it works with v3.
+### Database migration
+The DB migration will run automatically when the container starts.
+## First time setup
+To configure the admin user with a password during the first startup, you can define some
+additional environment variables in your container file:
+```yaml
+services:
+  paperless-ngx:
+    env:
+      - PAPERLESS_ADMIN_USER=""
+      - PAPERLESS_ADMIN_PASSWORD=""
+```
+These 2 variables can be removed after the initial setup was done and paperless won't change an existing admin user's
+password when these vars are defined.
 
-## Parts
+## Configuration
+Configuration is best done using a `.env` file next to your compose.yaml.
+If no `.env` file is in compose.yaml, paperless-ngx will use default values.
 
-| Service | Image | Role | |
-|---|---|---|---|
-| **paperless-ngx** | `ghcr.io/daemonless/paperless-ngx:latest` |  | [docs](https://github.com/daemonless/paperless-ngx) |
-| **redis** | `ghcr.io/daemonless/redis:latest` |  | [docs](https://github.com/daemonless/redis) |
+## Documents directory
+If you want to keep your documents in a separate ZFS filesystem, you can mount it at `/config/media/documents`.
+This directory should contain these 3 directories:
+```
+- archive
+- originals
+- thumbnails
+```
 
 ## Prerequisites
+
 Before deploying, ensure your host environment is ready. See the [Quick Start Guide](https://daemonless.io/guides/quick-start) for host setup instructions.
 
 ## Deployment
@@ -47,10 +70,6 @@ Before deploying, ensure your host environment is ready. See the [Quick Start Gu
 # Where data lives on the host
 CONFIG_LOCATION=/containers/paperless-ngx/config
 REDIS_DATA_LOCATION=/containers/paperless-ngx/redis
-
-# Optional: keep the document store (originals, archive, thumbnails) elsewhere,
-# e.g. on its own ZFS filesystem. Leave unset to keep it under CONFIG_LOCATION.
-# DOCUMENTS_LOCATION=/containers/paperless-ngx/documents
 
 # Admin user created on first start (remove after setup)
 PAPERLESS_ADMIN_USER=admin
@@ -179,7 +198,22 @@ Save the files above, then run `appjail-director up`.
 > Exposing ports in AppJail means that your service can be reached from remote hosts. If that is not your intention, do not expose the ports and communicate with the service using the jail's IPv4 address or hostname assigned by the virtual network.
 >
 > To avoid exposing ports, just remove the `expose` option in your `appjail-director.yml` or from your command-line arguments.
+
+### Fjord
+
+Install and manage **Paperless-ngx** on FreeBSD with [fjord](https://fjord.daemonless.io):
+
+```bash
+fjord install paperless-ngx
+```
 Open `http://<server>:8000` from another machine (the server's own browser can't use a published port).
+
+## Parts
+
+| Service | Image | Role | |
+|---|---|---|---|
+| **paperless-ngx** | `ghcr.io/daemonless/paperless-ngx:latest` |  | [docs](https://github.com/daemonless/paperless-ngx) |
+| **redis** | `ghcr.io/daemonless/redis:latest` |  | [docs](https://github.com/daemonless/redis) |
 
 ## Parameters
 
@@ -194,7 +228,6 @@ Open `http://<server>:8000` from another machine (the server's own browser can't
 | `PAPERLESS_ADMIN_USER` | `admin` | Set name of the admin user on first start |
 | `PAPERLESS_ADMIN_PASSWORD` | `<PAPERLESS_ADMIN_PASSWORD>` | Set password of the admin user on first start |
 | `CONFIG_LOCATION` | `/containers/paperless-ngx/config` | Path to store configuration, database and (by default) documents |
-| `DOCUMENTS_LOCATION` | `` | Optional separate document store (originals, archive, thumbnails), e.g. its own ZFS filesystem |
 | `REDIS_DATA_LOCATION` | `/containers/paperless-ngx/redis` | Path to store the redis data |
 | `REDIS_HOSTNAME` | `` | Where paperless finds redis (fjord sets this; localhost on host networking) |
 
@@ -211,40 +244,10 @@ Open `http://<server>:8000` from another machine (the server's own browser can't
 | `8000` | TCP | Web UI |
 | `5555` | TCP | Flower monitoring UI available at '/flower', optional |
 
-## Upgrade to v3
-### Pre-Requisites
-Upgrading to Paperless-ngx v3 can only be performed from version 2.20.15. If you are running an older version, please upgrade to v2.20.15 before proceeding with the v3 upgrade.
-### Breaking Changes
-Paperless-ngx v3 introduced some changes to the configuration.
-Read the official [v3 Migration Guide](https://docs.paperless-ngx.com/migration-v3/) to make sure you adapt your configuration so that it works with v3.
-### Database migration
-The DB migration will run automatically when the container starts.
-## First time setup
-To configure the admin user with a password during the first startup, you can define some
-additional environment variables in your container file:
-```yaml
-services:
-  paperless-ngx:
-    env:
-      - PAPERLESS_ADMIN_USER=""
-      - PAPERLESS_ADMIN_PASSWORD=""
-```
-These 2 variables can be removed after the initial setup was done and paperless won't change an existing admin user's
-password when these vars are defined.
-
-## Configuration
-Configuration is best done using a `.env` file next to your compose.yaml.
-If no `.env` file is in compose.yaml, paperless-ngx will use default values.
-
-## Documents directory
-If you want to keep your documents in a separate ZFS filesystem, you can mount it at `/config/media/documents`.
-This directoru should contain these 3 directories:
-```
-- archive
-- originals
-- thumbnails
-```
-
+## Version Tags
+| Tag | Description | Best For |
+| :--- | :--- | :--- |
+| `latest` | Built from latest upstream release and quarterly FreeBSD packages. | Most users — recommended. |
 
 **Architectures:** amd64
 **User:** `bsd` (UID/GID via PUID/PGID, defaults to 1000:1000)
