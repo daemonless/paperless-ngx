@@ -260,9 +260,8 @@ WHEEL=$(ls /app/wheels/turbohtml-*.whl) && \
 tomlq -t -i '
   .project.dependencies
   |= map(
-    if test("^celery")                   then "celery~=5.3.1"
     # keep the OCRmyPDF range paperless pins; the heic extra needs pillow-heif from pypi
-    elif test("^ocrmypdf")               then sub("\\[heic\\]"; "")
+    if test("^ocrmypdf")                 then sub("\\[heic\\]"; "")
     else . end
   )
 # Remove dependencies on some transient dependencies
@@ -352,6 +351,10 @@ ENV PAPERLESS_NLTK_DIR=/app/nltk_data \
     PAPERLESS_THUMBNAIL_FONT_NAME=/usr/local/share/fonts/Liberation/LiberationSerif-Regular.ttf \
     PAPERLESS_ENABLE_FLOWER=true \
     GRANIAN_HOST=0.0.0.0
+
+# Paperless sets OMP_THREAD_LIMIT=1 for Tesseract; FreeBSD's OpenMP-linked
+# OpenBLAS spins at 100% CPU in cblas_dgemm unless OMP_NUM_THREADS matches.
+ENV OMP_NUM_THREADS=1
 
 # Extract version information
 RUN su -m bsd -c "cd /app/src/src && /app/venv/bin/python -c 'from paperless import version; print(version.__full_version_str__)' > /app/version"
