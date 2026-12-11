@@ -91,8 +91,10 @@ mv /wheels/uharfbuzz*.whl /wheels/uharfbuzz-${version}-py3-none-any.whl
 rm -fr /.cache
 CMD_EOF
 
-# Build tantivy wheel
+# Build tantivy wheel (version pinned in upstream's uv.lock)
+ARG UPSTREAM_URL
 RUN <<CMD_EOF
+set -e
 cd /src
 
 export CFLAGS="-ftls-model=initial-exec"
@@ -101,26 +103,32 @@ export CMAKE_ARGS="-DCMAKE_C_FLAGS=-ftls-model=initial-exec -DCMAKE_CXX_FLAGS=-f
 python3.12 -m venv /tmp/venv-tantivy
 . /tmp/venv-tantivy/bin/activate
 
+TAG=$(fetch -qo - "${UPSTREAM_URL}" | python3.12 -c "import json,sys;print(json.load(sys.stdin)['tag_name'])")
+VER=$(fetch -qo - "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/${TAG}/uv.lock" | \
+  awk '/^name = "tantivy"$/{f=1;next} f&&/^version = /{gsub(/"/,"",$3);print $3;exit}')
+[ -n "$VER" ] || { echo "tantivy not in ${TAG}'s uv.lock"; exit 1; }
+
 pip install maturin
-git clone https://github.com/quickwit-oss/tantivy-py.git --branch 0.26.0
+git clone --depth 1 https://github.com/quickwit-oss/tantivy-py.git --branch "${VER}"
 cd tantivy-py
 maturin build --release
 
-mv target/wheels/tantivy-*.whl /wheels/tantivy-0.26.0-py3-none-any.whl
+mv target/wheels/tantivy-*.whl "/wheels/tantivy-${VER}-py3-none-any.whl"
 
-rm -fr /.cache /.cargo
+deactivate
+rm -fr /tmp/venv-tantivy /src/tantivy-py /.cache /.cargo
 CMD_EOF
 
-# Build turbohtml wheel: meson-python, and ninja from PyPI has no FreeBSD wheel.
+# Build turbohtml wheel: meson-python + python-sbom, and ninja from PyPI has no FreeBSD wheel.
 # The version is the one the release's uv.lock pins, or uv falls back to the sdist.
-ARG UPSTREAM_URL
 ARG UPSTREAM_JQ
 RUN <<CMD_EOF
+set -e
 export CMAKE_EXECUTABLE=/usr/local/bin/cmake
 export CMAKE_MAKE_PROGRAM=/usr/local/bin/ninja
 python3.12 -m venv /tmp/venv-turbohtml
 . /tmp/venv-turbohtml/bin/activate
-pip install "meson>=1.11.1" "meson-python>=0.20"
+pip install "meson>=1.12.1" "meson-python>=0.22.1" "python-sbom>=0.2"
 
 TAG=$(fetch -qo - "${UPSTREAM_URL}" | python3.12 -c "import json,sys;print(json.load(sys.stdin)['tag_name'])")
 VER=$(fetch -qo - "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/${TAG}/uv.lock" | \
@@ -171,6 +179,7 @@ pkg update && pkg install -y uv git zip yq \
   py312-greenlet \
   py312-time-machine \
   py312-cffi \
+  py312-cbor2 \
   py312-zstandard \
   py312-cryptography \
   py312-brotli \
@@ -280,7 +289,7 @@ tomlq -t -i '
 ' pyproject.toml
 tomlq -t -i '
   .tool.uv."exclude-dependencies" += ["hiredis","msgpack","pyyaml","regex","jiter","safetensors","greenlet",
-    "zxing-cpp","time-machine","cffi","zstandard","cryptography","brotli","ujson","aiohttp","ruff","pi-heif",
+    "zxing-cpp","time-machine","cffi","cbor2","zstandard","cryptography","brotli","ujson","aiohttp","ruff","pi-heif",
     "lxml","scikit-learn","prek","scipy","numpy","pillow","rapidfuzz","zensical","ninja","uvloop",
     "granian","pywavelets","uharfbuzz","langdetect","tokenizers","tiktoken","tornado","pydantic",
     "llama-index-core","rpds-py","hf-xet","watchfiles"]
