@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-12T00:23:44Z",
+  "generated": "2026-12-15T10:42:56Z",
   "image": "paperless-ngx",
   "tags": {
     "latest": {
-      "app_version": "3.6.0",
+      "app_version": "3.6.1",
       "arch": "amd64",
-      "generated": "2026-12-12T00:20:29Z",
+      "generated": "2026-12-15T10:39:37Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -353,7 +353,7 @@
               "MIT"
             ],
             "name": "curl",
-            "version": "8.23.0_1"
+            "version": "8.24.0"
           },
           {
             "licenses": [
@@ -3471,7 +3471,7 @@
           {
             "name": "Django",
             "purl": "",
-            "version": "5.2.19"
+            "version": "5.2.20"
           },
           {
             "name": "Faker",
