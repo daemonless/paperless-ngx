@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-15T10:42:56Z",
+  "generated": "2026-12-17T14:39:12Z",
   "image": "paperless-ngx",
   "tags": {
     "latest": {
-      "app_version": "3.6.1",
+      "app_version": "3.6.2",
       "arch": "amd64",
-      "generated": "2026-12-15T10:39:37Z",
+      "generated": "2026-12-17T14:34:44Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -330,7 +330,7 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.134"
+            "version": "3.135"
           },
           {
             "licenses": [
