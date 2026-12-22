@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-17T14:39:12Z",
+  "generated": "2026-12-22T02:32:39Z",
   "image": "paperless-ngx",
   "tags": {
     "latest": {
-      "app_version": "3.6.2",
+      "app_version": "3.6.3",
       "arch": "amd64",
-      "generated": "2026-12-17T14:34:44Z",
+      "generated": "2026-12-22T02:28:16Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -4296,7 +4296,7 @@
           {
             "name": "pikepdf",
             "purl": "",
-            "version": "10.18.4"
+            "version": "10.18.5"
           },
           {
             "name": "pillow",
