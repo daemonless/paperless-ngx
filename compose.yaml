@@ -12,6 +12,9 @@ x-daemonless:
   mlock: false
   community: "Discord:https://discord.gg/Kb9tkhecZT"
   upstream_binary: true
+  login:
+    user: "${PAPERLESS_ADMIN_USER:-admin}"
+    password: "${PAPERLESS_ADMIN_PASSWORD}"
   # paperless is the one people open; redis stays on the stack's private
   # network, where paperless finds it by the name fjord puts in REDIS_HOSTNAME.
   networking:
