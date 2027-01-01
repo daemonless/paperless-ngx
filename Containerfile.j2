@@ -309,7 +309,7 @@ LABEL org.opencontainers.image.title="Paperless-ngx" \
       org.opencontainers.image.licenses="GPL-3.0-only" \
       org.opencontainers.image.vendor="daemonless" \
       org.opencontainers.image.authors="daemonless" \
-      io.daemonless.category="Utilities" \
+      io.daemonless.category="{{ category }}" \
 {%- if ports %}
       io.daemonless.port="{{ ports[0].target }}" \
 {%- endif %}

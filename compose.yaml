@@ -3,7 +3,7 @@ name: paperless-ngx
 x-daemonless:
   title: "Paperless-ngx"
   icon: ":simple-paperlessngx:"  # https://pictogrammers.com/library/mdi/ (material-) or https://simpleicons.org/ (simple-)
-  category: "Utilities"
+  category: "Productivity & Docs"
   description: "A community-supported open-source document management system that transforms your physical documents into a searchable online archive so you can keep, well, less paper."
   upstream_url: "https://github.com/paperless-ngx/paperless-ngx"
   web_url: "https://paperless-ngx.org/"
